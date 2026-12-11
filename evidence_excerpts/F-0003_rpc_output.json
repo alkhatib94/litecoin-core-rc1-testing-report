@@ -1,0 +1,309 @@
+{
+  "finding": "F-0003",
+  "title": "RPC help advertises ismweb fields that are not emitted in v24.0.1-rc1",
+  "note": "Field names and help lines only; values, txids and addresses omitted. Captured on regtest by a JSON-RPC harness.",
+  "v24.0.1-rc1": {
+    "run_id": "20261211T105832Z-42101b32",
+    "release": {
+      "version": "v24.0.1-rc1",
+      "git_tag": "v24.0.1-rc1",
+      "git_commit": "2db4c4522d0ee26ef5d311225d03bcf190e20df1"
+    },
+    "binaries": [
+      {
+        "file": "litecoind.exe",
+        "sha256": "357290c64a0825b32a23da73dca94e9f5da23701ca2743e450321136ca1feab3"
+      },
+      {
+        "file": "litecoin-cli.exe",
+        "sha256": "68cd317a39c00ef567beeee67340fc00bc3f5006c43ada4a2c64a90ac5a0d054"
+      },
+      {
+        "file": "litecoin-qt.exe",
+        "sha256": "1a84b3d92d5b2a6b4d7b6ee99315a62c884654594fb94b12c6178a2d695b5b09"
+      },
+      {
+        "file": "litecoin-tx.exe",
+        "sha256": "43c8f88c1e3dcb121b309cc3837f4535c16e7068708d4f70f14f507f5d96f0d4"
+      },
+      {
+        "file": "litecoin-util.exe",
+        "sha256": "8bde2da0580e600c1594ec03ef4d1f758b2b564d4fecd5b9a301fcb72ae25d8f"
+      },
+      {
+        "file": "litecoin-wallet.exe",
+        "sha256": "a88bb4753aa3b136536c11ee07f82401fdf761db2e4d0559cd0383a683078cf6"
+      },
+      {
+        "file": "test_litecoin.exe",
+        "sha256": "217e2f0bee707d484f4e3ae5b9a7cf87830ee1f406a3f0cfd2a946ea15ae93f7"
+      },
+      {
+        "file": "libbitcoinconsensus-0.dll",
+        "sha256": "66527d712945d28d081022db701b7a52aa682d44db7f1d5f58f37a3b756640c1"
+      }
+    ],
+    "environment": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "architecture": "AMD64",
+      "python": "3.14.0",
+      "network": "regtest",
+      "sync_scope": "regtest"
+    },
+    "help_lines_mentioning_mweb": {
+      "getrawtransaction": [
+        "\"mweb_weight\" : n,                 (numeric, optional) The MWEB weight of the transaction",
+        "\"ismweb\" : true|false          (boolean, optional) If this is an MWEB input",
+        "\"output_id\" : \"hex\",           (string, optional) The MWEB output identifier",
+        "\"ismweb\" : true|false          (boolean, optional) If this is an MWEB output",
+        "...                            The MWEB kernel"
+      ],
+      "decoderawtransaction": [
+        "\"mweb_weight\" : n,            (numeric, optional) The MWEB weight of the transaction",
+        "\"ismweb\" : true|false     (boolean, optional) If this is an MWEB input",
+        "\"output_id\" : \"hex\",      (string, optional) The MWEB output identifier",
+        "\"ismweb\" : true|false     (boolean, optional) If this is an MWEB output",
+        "...                       The MWEB kernel"
+      ],
+      "getblock": [
+        "\"type\" : \"str\"             (string) The type (one of: nonstandard, pubkey, pubkeyhash, scripthash, multisig, nulldata, witness_v0_scripthash, witness_v0_keyhash, witness_v1_taproot, witness_mweb_pegin, witness_mweb_hogaddr, witness_unknown)"
+      ]
+    },
+    "decoded_fields": {
+      "transparent": {
+        "ismweb_paths": {
+          "getrawtransaction": [],
+          "decoderawtransaction": []
+        },
+        "vin_keys": [
+          "scriptSig",
+          "sequence",
+          "txid",
+          "txinwitness",
+          "vout"
+        ],
+        "vout_keys": [
+          "n",
+          "scriptPubKey",
+          "value"
+        ]
+      },
+      "pegin": {
+        "ismweb_paths": {
+          "getrawtransaction": [],
+          "decoderawtransaction": []
+        },
+        "vin_keys": [
+          "scriptSig",
+          "sequence",
+          "txid",
+          "txinwitness",
+          "vout"
+        ],
+        "vout_keys": [
+          "n",
+          "scriptPubKey",
+          "value"
+        ]
+      },
+      "a2b": {
+        "error": {
+          "code": -5,
+          "message": "No such transaction found in the provided block. Use gettransaction for wallet transactions."
+        }
+      },
+      "b2a": {
+        "error": {
+          "code": -5,
+          "message": "No such transaction found in the provided block. Use gettransaction for wallet transactions."
+        }
+      },
+      "pegout": {
+        "error": {
+          "code": -5,
+          "message": "No such transaction found in the provided block. Use gettransaction for wallet transactions."
+        }
+      }
+    },
+    "unconfirmed_mweb_to_mweb_getrawtransaction": {
+      "vin_keys": [
+        "output_id"
+      ],
+      "vout_keys": [
+        "output_id"
+      ],
+      "ismweb_paths": []
+    },
+    "getblock_verbosity_2_ismweb_paths": {
+      "pegin": [],
+      "a2b": [],
+      "pegout": []
+    }
+  },
+  "v0.21.5.8": {
+    "run_id": "20261211T105857Z-790b8b25",
+    "release": {
+      "version": "v0.21.5.8",
+      "git_tag": "v0.21.5.8",
+      "git_commit": "ec1b6489a900d09cf5991e220dce089c77a232a2"
+    },
+    "binaries": [
+      {
+        "file": "litecoind.exe",
+        "sha256": "7430c6d0d4cb59d355361a0b90ffbfc4ac725609483e04c242bf95372cc9b8fe"
+      },
+      {
+        "file": "litecoin-cli.exe",
+        "sha256": "6f835854576a473599f89b9842bf7855dabda1183f5a707ac5d5e15aa48761d8"
+      },
+      {
+        "file": "litecoin-qt.exe",
+        "sha256": "7116cef02b4f535444c2d535f60aa0d0d65a8c8f12d92c60217c10ff7564dc47"
+      },
+      {
+        "file": "litecoin-tx.exe",
+        "sha256": "a80d78e7bcf189db2cebfca7bd53446d8931acec71efb19cc5f77dfc0d29848b"
+      },
+      {
+        "file": "litecoin-wallet.exe",
+        "sha256": "e411eca2b0cec342c3a14cdfcb8573bbc2d8afefd96f84dd095d3bc657761a91"
+      },
+      {
+        "file": "test_litecoin.exe",
+        "sha256": "8ff471166b987dce27ca8d904565ec8167f347d30c2eb0259e059dbf7a693938"
+      }
+    ],
+    "environment": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "architecture": "AMD64",
+      "python": "3.14.0",
+      "network": "regtest",
+      "sync_scope": "regtest"
+    },
+    "help_lines_mentioning_mweb": {
+      "getrawtransaction": [],
+      "decoderawtransaction": [],
+      "getblock": []
+    },
+    "decoded_fields": {
+      "transparent": {
+        "ismweb_paths": {
+          "getrawtransaction": [
+            "vin[0].ismweb",
+            "vout[0].ismweb",
+            "vout[1].ismweb"
+          ],
+          "decoderawtransaction": [
+            "vin[0].ismweb",
+            "vout[0].ismweb",
+            "vout[1].ismweb"
+          ]
+        },
+        "vin_keys": [
+          "ismweb",
+          "scriptSig",
+          "sequence",
+          "txid",
+          "txinwitness",
+          "vout"
+        ],
+        "vout_keys": [
+          "ismweb",
+          "n",
+          "scriptPubKey",
+          "value"
+        ]
+      },
+      "pegin": {
+        "ismweb_paths": {
+          "getrawtransaction": [
+            "vin[0].ismweb",
+            "vout[0].ismweb"
+          ],
+          "decoderawtransaction": [
+            "vin[0].ismweb",
+            "vout[0].ismweb"
+          ]
+        },
+        "vin_keys": [
+          "ismweb",
+          "scriptSig",
+          "sequence",
+          "txid",
+          "txinwitness",
+          "vout"
+        ],
+        "vout_keys": [
+          "ismweb",
+          "n",
+          "scriptPubKey",
+          "value"
+        ]
+      },
+      "a2b": {
+        "error": {
+          "code": -5,
+          "message": "No such transaction found in the provided block. Use gettransaction for wallet transactions."
+        }
+      },
+      "b2a": {
+        "error": {
+          "code": -5,
+          "message": "No such transaction found in the provided block. Use gettransaction for wallet transactions."
+        }
+      },
+      "pegout": {
+        "error": {
+          "code": -5,
+          "message": "No such transaction found in the provided block. Use gettransaction for wallet transactions."
+        }
+      }
+    },
+    "unconfirmed_mweb_to_mweb_getrawtransaction": {
+      "vin_keys": [
+        "ismweb",
+        "output_id"
+      ],
+      "vout_keys": [
+        "ismweb",
+        "output_id"
+      ],
+      "ismweb_paths": [
+        "vin[0].ismweb",
+        "vout[0].ismweb",
+        "vout[1].ismweb"
+      ]
+    },
+    "getblock_verbosity_2_ismweb_paths": {
+      "pegin": [
+        "tx[0].vin[0].ismweb",
+        "tx[0].vout[0].ismweb",
+        "tx[0].vout[1].ismweb",
+        "tx[1].vin[0].ismweb",
+        "tx[1].vout[0].ismweb",
+        "tx[2].vin[0].ismweb",
+        "tx[2].vout[0].ismweb",
+        "tx[2].vout[1].ismweb",
+        "tx[3].vin[0].ismweb",
+        "tx[3].vout[0].ismweb"
+      ],
+      "a2b": [
+        "tx[0].vin[0].ismweb",
+        "tx[0].vout[0].ismweb",
+        "tx[0].vout[1].ismweb",
+        "tx[1].vin[0].ismweb",
+        "tx[1].vout[0].ismweb"
+      ],
+      "pegout": [
+        "tx[0].vin[0].ismweb",
+        "tx[0].vout[0].ismweb",
+        "tx[0].vout[1].ismweb",
+        "tx[1].vin[0].ismweb",
+        "tx[1].vout[0].ismweb",
+        "tx[1].vout[1].ismweb"
+      ]
+    }
+  }
+}

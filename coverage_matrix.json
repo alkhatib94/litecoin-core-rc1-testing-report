@@ -1,0 +1,137 @@
+{
+  "target_release": "v24.0.1-rc1",
+  "categories": {
+    "CAT1_INSTALL": {
+      "label": "Installation, upgrades and compatibility",
+      "status": "PARTIAL_COVERAGE",
+      "executed_test_ids": [
+        "TC-INST-001",
+        "TC-INST-002"
+      ],
+      "execution_status": {
+        "TC-INST-001": "PASS",
+        "TC-INST-002": "FAIL"
+      },
+      "scope_partial": [],
+      "not_executed": [
+        "TC-INST-003",
+        "TC-INST-004"
+      ],
+      "runtime_evidence": "TC-INST-001 PASS (start/stop/restart of verified rc1 and v0.21.5.8 win64 binaries); TC-INST-002 FAIL (product, F-0001) for the v0.21.5.8 -> rc1 regtest upgrade, chain and MWEB state preserved",
+      "completed_scope": false
+    },
+    "CAT2_WALLET": {
+      "label": "Wallet functionality and migration",
+      "status": "PARTIAL_COVERAGE",
+      "executed_test_ids": [
+        "TC-WAL-001",
+        "TC-WAL-004"
+      ],
+      "execution_status": {
+        "TC-WAL-001": "FAIL",
+        "TC-WAL-004": "PASS"
+      },
+      "scope_partial": [
+        "TC-WAL-004"
+      ],
+      "not_executed": [
+        "TC-WAL-002",
+        "TC-WAL-003",
+        "TC-WAL-005"
+      ],
+      "runtime_evidence": "TC-WAL-001 FAIL (product, F-0001 known issue); TC-WAL-004 PASS (backupwallet/restorewallet, partial scope)",
+      "completed_scope": false
+    },
+    "CAT3_MWEB": {
+      "label": "MWEB functionality",
+      "status": "PARTIAL_COVERAGE",
+      "executed_test_ids": [
+        "TC-MWEB-001",
+        "TC-MWEB-003"
+      ],
+      "execution_status": {
+        "TC-MWEB-001": "PASS",
+        "TC-MWEB-003": "PASS"
+      },
+      "scope_partial": [
+        "TC-MWEB-003"
+      ],
+      "not_executed": [
+        "TC-MWEB-002",
+        "TC-MWEB-004",
+        "TC-MWEB-005"
+      ],
+      "runtime_evidence": "TC-MWEB-001 PASS (peg-in, MWEB-to-MWEB between wallets, peg-out, restart, rescan, both releases); TC-MWEB-003 PASS (persistence, pruned mode on rc1)",
+      "completed_scope": false
+    },
+    "CAT4_NODE": {
+      "label": "Full-node operation and synchronization",
+      "status": "PARTIAL_COVERAGE",
+      "executed_test_ids": [
+        "TC-NODE-001",
+        "TC-NODE-003"
+      ],
+      "execution_status": {
+        "TC-NODE-001": "PASS",
+        "TC-NODE-003": "PASS"
+      },
+      "scope_partial": [
+        "TC-NODE-003"
+      ],
+      "not_executed": [
+        "TC-NODE-002"
+      ],
+      "runtime_evidence": "TC-NODE-001 PASS (mixed-version local regtest network, relay trace); TC-NODE-003 PASS (reindex, manual pruning on rc1); regtest sync only",
+      "completed_scope": false,
+      "sync_scope": "regtest (local, lab-generated chain); no Initial Block Download of a public chain"
+    },
+    "CAT5_RPC_DEV": {
+      "label": "RPC and advanced developer testing",
+      "status": "PARTIAL_COVERAGE",
+      "executed_test_ids": [
+        "TC-RPC-001",
+        "TC-RPC-002",
+        "TC-RPC-005"
+      ],
+      "execution_status": {
+        "TC-RPC-001": "PASS",
+        "TC-RPC-002": "PASS",
+        "TC-RPC-005": "PASS"
+      },
+      "scope_partial": [],
+      "not_executed": [
+        "TC-RPC-003",
+        "TC-RPC-004"
+      ],
+      "runtime_evidence": "TC-RPC-001 PASS (rc1 vs v0.21.5.8 RPC comparison), TC-RPC-002 PASS (data-carrier policy), TC-RPC-005 PASS (9 upstream functional tests); F-0003 documentation inconsistency",
+      "completed_scope": false
+    },
+    "CAT6_SECURITY": {
+      "label": "Security research, including AI-assisted analysis",
+      "status": "NOT_TESTED",
+      "executed_test_ids": [],
+      "execution_status": {},
+      "scope_partial": [],
+      "not_executed": [
+        "TC-SEC-001",
+        "TC-SEC-002"
+      ],
+      "runtime_evidence": "none",
+      "completed_scope": false,
+      "justification": "the campaign's security area asks for research into crashes, network stalls and monetary-integrity flaws; no such testing was authorized or performed, and the Phase 06 correctness review did not target vulnerabilities",
+      "form_recommendation": "do not tick 'Security research, including AI-assisted analysis'",
+      "note": "no dedicated security testing was performed; correctness-oriented source review is not counted"
+    }
+  },
+  "disclosures": [
+    "Windows-only runtime testing (one Windows 11 x64 host)",
+    "local regtest only",
+    "no mainnet",
+    "no public testnet",
+    "no public-network synchronization",
+    "no RC2 runtime testing",
+    "no comprehensive security audit",
+    "no dedicated vulnerability discovery",
+    "laboratory infrastructure review is not Litecoin Core security testing"
+  ]
+}

@@ -1,0 +1,20 @@
+diff --git a/src/rpc/rawtransaction.cpp b/src/rpc/rawtransaction.cpp
+--- a/src/rpc/rawtransaction.cpp
++++ b/src/rpc/rawtransaction.cpp
+@@ -105,7 +105,7 @@ static std::vector<RPCResult> DecodeTxDoc(const std::string& txid_field_doc)
+                     {RPCResult::Type::STR_HEX, "hex", "hex-encoded witness data (if any)"},
+                 }},
+                 {RPCResult::Type::NUM, "sequence", /*optional=*/true, "The script sequence number"},
+-                {RPCResult::Type::BOOL, "ismweb", /*optional=*/true, "If this is an MWEB input"},
++                {RPCResult::Type::STR_HEX, "output_id", /*optional=*/true, "The MWEB output identifier (only if MWEB input)"},
+             }},
+         }},
+         {RPCResult::Type::ARR, "vout", "",
+@@ -123,7 +123,6 @@ static std::vector<RPCResult> DecodeTxDoc(const std::string& txid_field_doc)
+                     {RPCResult::Type::STR, "address", /*optional=*/true, "The Litecoin address (only if a well-defined address exists)"},
+                 }},
+                 {RPCResult::Type::STR_HEX, "output_id", /*optional=*/true, "The MWEB output identifier"},
+-                {RPCResult::Type::BOOL, "ismweb", /*optional=*/true, "If this is an MWEB output"},
+             }},
+         }},
+         {RPCResult::Type::ARR, "vkern", /*optional=*/true, "",

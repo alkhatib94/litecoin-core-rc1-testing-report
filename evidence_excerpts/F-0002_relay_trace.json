@@ -1,0 +1,63 @@
+{
+  "finding": "F-0002",
+  "classification": "EXPECTED_COMPATIBILITY_DIFFERENCE (#1123)",
+  "topology": "two local regtest nodes (n0 rc1, n1 v0.21.5.8), 127.0.0.1 only",
+  "phase04_basis": {
+    "cross_version_relayed": "0/8",
+    "same_version_relayed": "8/8",
+    "method": "sender txid looked up in the receiver's getrawmempool"
+  },
+  "phase05_authoritative_run": "20261211T111410Z-7142923a",
+  "phase05_relay": {
+    "O_pegin_n1_to_n0_relayed": {
+      "relayed": true,
+      "seconds": 3.142,
+      "relayed_same_txid": true,
+      "mweb_ids": {
+        "inputs": 0,
+        "outputs": 2
+      }
+    },
+    "O_m2m_n0_to_n1_relayed": {
+      "relayed": true,
+      "seconds": 1.692,
+      "relayed_same_txid": false,
+      "mweb_ids": {
+        "inputs": 1,
+        "outputs": 2
+      }
+    },
+    "O_m2m_n1_to_n0_relayed": {
+      "relayed": true,
+      "seconds": 2.426,
+      "relayed_same_txid": false,
+      "mweb_ids": {
+        "inputs": 1,
+        "outputs": 2
+      }
+    },
+    "O_pegout_n0_to_n1_relayed": {
+      "relayed": true,
+      "seconds": 16.09,
+      "relayed_same_txid": false,
+      "mweb_ids": {
+        "inputs": 1,
+        "outputs": 1
+      }
+    },
+    "O_pegout_n1_to_n0_relayed": {
+      "relayed": true,
+      "seconds": 2.194,
+      "relayed_same_txid": false,
+      "mweb_ids": {
+        "inputs": 1,
+        "outputs": 1
+      }
+    }
+  },
+  "cross_version_relayed": "4/4",
+  "cross_version_same_txid": "0/4",
+  "relay_vs_block_sync": "blocks containing these transactions synced in every Phase 04 and Phase 05 run; relay and block sync are recorded separately",
+  "correction": "COR-P06-001 (lab method issue LAB-P05-001)",
+  "note": "The 8 Phase 04 scenarios were not individually rerun."
+}

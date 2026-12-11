@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "new_functional_defects": 0,
+    "new_documentation_defects": 1,
+    "new_security_defects": 0,
+    "known_issue_reproductions": [
+      "#1128 item 17 (F-0001)",
+      "#1128 item 3",
+      "#1133",
+      "#1138 symptom (also on v0.21.5.8)"
+    ],
+    "expected_compatibility_differences": [
+      "F-0002 (#1123)"
+    ]
+  },
+  "F-0001": {
+    "classification": "KNOWN_ISSUE",
+    "known_issue_overlap": [
+      "#1128 item 17",
+      "#1122"
+    ],
+    "reproduced_behavior": "after upgrading a v0.21.5.8 legacy regtest wallet with rc1, labels on MWEB addresses written by v0.21.5.8 are not returned by getaddressinfo or listtransactions; getaddressesbylabel returns a blank entry or RPC -1 'Internal bug detected: unique'",
+    "labels_visible_in_listlabels": true,
+    "scope": "regtest only, Windows, one host",
+    "fund_loss_established": false,
+    "wallet_corruption_established": false,
+    "mainnet_impact_verified": false,
+    "source_behavior": "PARTIALLY_EXPLAINED (records keyed by DecodeDestination of stored tmweb strings, which no longer decode under rmweb)",
+    "label_layout_dependence": "UNVERIFIED",
+    "authoritative_runs": [
+      "20261211T105442Z-24bb27ec",
+      "20261211T012941Z-7aac5309",
+      "20261211T013235Z-488418fc",
+      "20261211T013446Z-ea12aefe"
+    ]
+  },
+  "F-0002": {
+    "classification": "EXPECTED_COMPATIBILITY_DIFFERENCE",
+    "counts_as_product_defect": false,
+    "phase04_method": "txid equality in the receiver's mempool: 0/8 cross-version, 8/8 same-version",
+    "phase05_method": "trace by identical MWEB input and output identifiers across differing txids: 4/4 relayed, 0/4 same txid",
+    "known_issue": "#1123 (intentional MWEB-only txid change)",
+    "rerun_scope": "the 8 Phase 04 scenarios were not individually rerun; Phase 05 traced 4 new cross-version MWEB-only and peg-out transactions",
+    "authoritative_run": "20261211T111410Z-7142923a"
+  },
+  "F-0003": {
+    "classification": "CONFIRMED_DOCUMENTATION_INCONSISTENCY",
+    "title": "RPC help advertises ismweb fields that are not emitted in v24.0.1-rc1",
+    "affected_rpc_methods": [
+      "getrawtransaction",
+      "decoderawtransaction",
+      "getblock (verbosity 2)",
+      "decodepsbt",
+      "gettransaction (decoded)"
+    ],
+    "directly_runtime_tested_methods": {
+      "getrawtransaction": "help text; verbose output for a transparent tx and a peg-in (with blockhash) and an unconfirmed MWEB-to-MWEB tx (mempool)",
+      "decoderawtransaction": "help text; output for a transparent tx and a peg-in",
+      "getblock (verbosity 2)": "output for blocks containing a peg-in, a MWEB-to-MWEB tx and a peg-out (help does not list ismweb directly; it defers to the getrawtransaction layout in source)"
+    },
+    "source_supported_methods": {
+      "decodepsbt": "result 'tx' defers to the decoderawtransaction layout (src/rpc/rawtransaction.cpp:1063) and uses TxToUniv",
+      "gettransaction (decoded)": "result 'decoded' defers to the decoderawtransaction layout (src/wallet/rpc/transactions.cpp:869) and uses TxToUniv"
+    },
+    "not_runtime_tested": [
+      "decoderawtransaction of an MWEB-to-MWEB transaction",
+      "decodepsbt",
+      "gettransaction verbose"
+    ],
+    "source_contract": "v24.0.1-rc1 src/rpc/rawtransaction.cpp DecodeTxDoc lines 108 (vin ismweb) and 126 (vout ismweb), optional, no condition",
+    "serialization": "v24.0.1-rc1 src/core_write.cpp TxToUniv 171-305 never emits ismweb; MWEB inputs and outputs carry only output_id (237-241, 250-251)",
+    "comparison": "v0.21.5.8 emits ismweb on every vin and vout (src/core_write.cpp:195,229) and does not document it",
+    "duplicate_check": "As of December 11, 2026, no matching report was found within the reviewed Litecoin Core GitHub issues and pull requests; related #1128 item 19 and #1166",
+    "evidence_runs": [
+      "20261211T105832Z-42101b32 (rc1)",
+      "20261211T105857Z-790b8b25 (v0.21.5.8)"
+    ],
+    "severity": "low"
+  },
+  "status": "NOT_SUBMITTED"
+}

@@ -1,0 +1,253 @@
+{
+  "finding": "F-0001",
+  "classification": "KNOWN_ISSUE (#1128 item 17, #1122)",
+  "run_id": "20261211T105442Z-24bb27ec",
+  "releases": {
+    "v24.0.1-rc1": "2db4c4522d0ee26ef5d311225d03bcf190e20df1",
+    "v0.21.5.8": "ec1b6489a900d09cf5991e220dce089c77a232a2"
+  },
+  "scope": "regtest only, disposable wallets",
+  "note": "Wallet and address aliases are lab names; addresses are omitted.",
+  "before_upgrade_v0.21.5.8": {
+    "lab_f1_hist": {
+      "getaddressesbylabel": {
+        "mweb_shared": [
+          "receive",
+          "receive"
+        ],
+        "mweb_solo": [
+          "receive"
+        ]
+      },
+      "getaddressinfo_labels": {
+        "hist_m1": [
+          "mweb_shared"
+        ],
+        "hist_m2": [
+          "mweb_shared"
+        ],
+        "hist_m3": [
+          "mweb_solo"
+        ]
+      },
+      "listlabels": [
+        "mweb_shared",
+        "mweb_solo"
+      ],
+      "listtransactions_labels": [
+        "mweb_shared",
+        "mweb_solo"
+      ]
+    },
+    "lab_f1_pair": {
+      "getaddressesbylabel": {
+        "pr_shared": [
+          "receive",
+          "receive"
+        ]
+      },
+      "getaddressinfo_labels": {
+        "pair_m1": [
+          "pr_shared"
+        ],
+        "pair_m2": [
+          "pr_shared"
+        ]
+      },
+      "listlabels": [
+        "pr_shared"
+      ],
+      "listtransactions_labels": [
+        "pr_shared"
+      ]
+    },
+    "lab_f1_nohist": {
+      "getaddressesbylabel": {
+        "nh_shared": [
+          "receive",
+          "receive"
+        ],
+        "nh_solo": [
+          "receive"
+        ]
+      },
+      "getaddressinfo_labels": {
+        "nohist_m1": [
+          "nh_shared"
+        ],
+        "nohist_m2": [
+          "nh_shared"
+        ],
+        "nohist_m3": [
+          "nh_solo"
+        ]
+      },
+      "listlabels": [
+        "nh_shared",
+        "nh_solo"
+      ],
+      "listtransactions_labels": []
+    },
+    "lab_f1_pair_nohist": {
+      "getaddressesbylabel": {
+        "pn_shared": [
+          "receive",
+          "receive"
+        ]
+      },
+      "getaddressinfo_labels": {
+        "pairnh_m1": [
+          "pn_shared"
+        ],
+        "pairnh_m2": [
+          "pn_shared"
+        ]
+      },
+      "listlabels": [
+        "pn_shared"
+      ],
+      "listtransactions_labels": []
+    }
+  },
+  "after_upgrade_v24.0.1-rc1": {
+    "lab_f1_hist": {
+      "getaddressesbylabel": {
+        "mweb_shared": [
+          "unknown"
+        ],
+        "mweb_solo": [
+          "unknown"
+        ]
+      },
+      "getaddressinfo_labels": {
+        "hist_m1": [],
+        "hist_m2": [],
+        "hist_m3": []
+      },
+      "listlabels": [
+        "mweb_shared",
+        "mweb_solo"
+      ],
+      "listtransactions_labels": [
+        "None"
+      ]
+    },
+    "lab_f1_pair": {
+      "getaddressesbylabel": {
+        "pr_shared": "Internal bug detected: \"unique\""
+      },
+      "getaddressinfo_labels": {
+        "pair_m1": [],
+        "pair_m2": []
+      },
+      "listlabels": [
+        "pr_shared"
+      ],
+      "listtransactions_labels": [
+        "None"
+      ]
+    },
+    "lab_f1_nohist": {
+      "getaddressesbylabel": {
+        "nh_shared": [
+          "unknown"
+        ],
+        "nh_solo": [
+          "unknown"
+        ]
+      },
+      "getaddressinfo_labels": {
+        "nohist_m1": [],
+        "nohist_m2": [],
+        "nohist_m3": []
+      },
+      "listlabels": [
+        "nh_shared",
+        "nh_solo"
+      ],
+      "listtransactions_labels": []
+    },
+    "lab_f1_pair_nohist": {
+      "getaddressesbylabel": {
+        "pn_shared": "Internal bug detected: \"unique\""
+      },
+      "getaddressinfo_labels": {
+        "pairnh_m1": [],
+        "pairnh_m2": []
+      },
+      "listlabels": [
+        "pn_shared"
+      ],
+      "listtransactions_labels": []
+    }
+  },
+  "getaddressesbylabel_failure_pattern": {
+    "two_mweb_addresses_sharing_label": "RPC -1 Internal bug detected: \"unique\" (wallet/rpc/addresses.cpp:694), with and without history",
+    "three_mweb_addresses": "{\"\": {\"purpose\": \"unknown\"}} for both the shared and the solo label",
+    "phase04": "RPC -1 'unique' in 3/3 runs (wallet with exactly two MWEB addresses sharing one label)",
+    "interpretation": "the outcome depends on the wallet's address-book layout; consistent with entries keyed by an undecodable destination (CNoDestination, whose operator< always returns true)"
+  },
+  "setlabel_recovery": {
+    "getaddressinfo_labels_after": [
+      "mweb_solo"
+    ],
+    "getaddressesbylabel_after": {
+      "\"\"": "unknown",
+      "<rmweb address>": "receive"
+    },
+    "note": "reapplying the label restored its visibility for the tested address; the stale blank entry remains"
+  },
+  "record_preservation": "The original label names remained visible through listlabels. These observations do not establish whether every original address-label record was preserved.",
+  "controls": {
+    "transparent_labels_preserved": {
+      "answer": "yes",
+      "steps": [
+        "transparent_labels_preserved",
+        "plain_wallet_labels_preserved"
+      ],
+      "status": [
+        "PASS",
+        "PASS"
+      ]
+    },
+    "fresh_rc1_wallets_affected": {
+      "answer": "no",
+      "steps": [
+        "fresh_rc1_descriptor_labels_consistent",
+        "fresh_rc1_legacy_labels_consistent",
+        "fresh_rc1_labels_consistent_after_restart"
+      ],
+      "status": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "upgrade_without_mweb_history_affected": {
+      "answer": "yes when the wallet has labelled MWEB addresses (no transactions needed); no for a wallet without MWEB addresses",
+      "steps": [
+        "mweb_labels_preserved_without_history",
+        "plain_wallet_labels_preserved"
+      ],
+      "status": [
+        "FAIL",
+        "PASS"
+      ]
+    },
+    "persists_after_graceful_restart": {
+      "answer": "yes, identical",
+      "steps": [
+        "upgraded_probes_unchanged_after_restart"
+      ],
+      "status": [
+        "PASS"
+      ]
+    },
+    "specific_to_upgraded_mweb_wallet_data": {
+      "answer": "yes: only MWEB address-book entries written by v0.21.5.8 are affected; transparent entries of the same wallets and all entries of fresh rc1 wallets are correct"
+    },
+    "interfaces_distinguish_missing_from_inaccessible": {
+      "answer": "no: getaddressinfo returns labels [] and listtransactions omits the label exactly as for an unlabelled address; listlabels still shows the original label names and getaddressesbylabel returns a blank \"\" key with purpose 'unknown' or 'Internal bug detected: unique'; whether every original address-label record was preserved is not established"
+    }
+  }
+}

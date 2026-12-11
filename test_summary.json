@@ -1,0 +1,54 @@
+{
+  "product_test_runs": {
+    "AUTHORITATIVE_PASS": 27,
+    "AUTHORITATIVE_PRODUCT_FAILURE": 4,
+    "SUPERSEDED_LAB_RUN": 9,
+    "BLOCKED": 1,
+    "INFRASTRUCTURE_VALIDATION": 1,
+    "total": 42
+  },
+  "legacy_runs_without_manifest": 8,
+  "headline_counts": {
+    "authoritative_runtime_passes": 27,
+    "authoritative_product_failures": 4,
+    "superseded_runs": 9,
+    "blocked_runs": 1,
+    "infrastructure_validation_runs": 1,
+    "manifest_bearing_runs": 42,
+    "legacy_runs_without_manifest": 8,
+    "upstream_functional_tests_passed": 9,
+    "upstream_pass_runs_in_authoritative_passes": 9,
+    "op_return_assertions_passed": 21,
+    "mixed_version_assertions_passed": 80,
+    "cross_wallet_mweb_assertions_passed": 46,
+    "phase03_rpc_differences_classified": 74
+  },
+  "overlap_rules": [
+    "each run is counted once, in exactly one class",
+    "the 9 upstream functional tests are 9 of the 27 authoritative passes (TC-RPC-005)",
+    "the 80 mixed-version assertions come from 2 of the authoritative TC-NODE-001 passes (20261211T011925Z-dbd0df30, 20261211T014045Z-95b1b661)",
+    "the 46 cross-wallet MWEB assertions come from 2 authoritative TC-MWEB-001 passes",
+    "the 21 OP_RETURN assertions come from 1 authoritative TC-RPC-002 pass",
+    "the 74 RPC differences come from 1 authoritative TC-RPC-001 pass",
+    "assertion counts are not added to run counts"
+  ],
+  "product_failures": {
+    "runs": [
+      "20261211T012941Z-7aac5309",
+      "20261211T013235Z-488418fc",
+      "20261211T013446Z-ea12aefe",
+      "20261211T105442Z-24bb27ec"
+    ],
+    "distinct_behaviors": 1,
+    "behavior": "F-0001 (known issue #1128 item 17 / #1122): upgraded-wallet MWEB label accessibility"
+  },
+  "laboratory_unit_tests_not_product_tests": {
+    "total": 319,
+    "passed": 318,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "accepted_skip": "symlink privilege limitation",
+    "source": "lab repository"
+  }
+}
